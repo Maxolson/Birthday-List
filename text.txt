@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Birthday List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>🎉 Birthday List</h1>
+    <p class="muted">Share this page with friends & family. Items update in real time.</p>
+  </header>
+
+  <main class="container">
+    <div id="filters" class="filters">
+      <label>
+        <input type="checkbox" id="hidePurchased" /> Hide purchased
+      </label>
+      <label>
+        <input type="checkbox" id="hideReserved" /> Hide reserved
+      </label>
+      <input id="searchBox" type="search" placeholder="Search items…" />
+    </div>
+
+    <div id="items" class="grid"></div>
+
+    <template id="itemCardTpl">
+      <div class="card">
+        <div class="thumb-wrap">
+          <img class="thumb" alt="Gift image"/>
+        </div>
+        <div class="content">
+          <h3 class="title"></h3>
+          <p class="notes"></p>
+          <div class="meta">
+            <a class="link" target="_blank" rel="noopener">View item</a>
+            <span class="price"></span>
+          </div>
+          <div class="status-row">
+            <span class="status"></span>
+          </div>
+          <div class="actions">
+            <button class="reserveBtn">Reserve</button>
+            <button class="purchaseBtn">Mark Purchased</button>
+            <button class="unmarkBtn">Unmark</button>
+          </div>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <footer class="container footnote">
+    <p>Owner page to add/remove items: <a href="add.html">add.html</a></p>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Config -->
+  <script src="config.js"></script>
+
+  <!-- App logic -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
